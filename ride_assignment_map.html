@@ -1,0 +1,2004 @@
+<!DOCTYPE html>
+<html>
+<head>
+    
+    <meta http-equiv="content-type" content="text/html; charset=UTF-8" />
+    <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.3/dist/leaflet.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.2/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/bootstrap/3.0.0/css/bootstrap-glyphicons.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.2.0/css/all.min.css"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/Leaflet.awesome-markers/2.0.2/leaflet.awesome-markers.css"/>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/python-visualization/folium/folium/templates/leaflet.awesome.rotate.min.css"/>
+    
+            <meta name="viewport" content="width=device-width,
+                initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+            <style>
+                #map_41fb5baddb288ac7c3ba06f8618ad798 {
+                    position: relative;
+                    width: 100.0%;
+                    height: 100.0%;
+                    left: 0.0%;
+                    top: 0.0%;
+                }
+                .leaflet-container { font-size: 1rem; }
+            </style>
+
+            <style>html, body {
+                width: 100%;
+                height: 100%;
+                margin: 0;
+                padding: 0;
+            }
+            </style>
+
+            <style>#map {
+                position:absolute;
+                top:0;
+                bottom:0;
+                right:0;
+                left:0;
+                }
+            </style>
+
+            <script>
+                L_NO_TOUCH = false;
+                L_DISABLE_3D = false;
+            </script>
+
+        
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-ant-path@1.1.2/dist/leaflet-ant-path.min.js"></script>
+</head>
+<body>
+    
+    
+    <div style="position: fixed; 
+                bottom: 50px; left: 50px; width: 200px; height: auto; 
+                background-color: white; z-index:9999; font-size:14px;
+                border:2px solid grey; border-radius:5px; padding: 10px">
+    <h4>Legend</h4>
+    <p><span style="color:black">●</span> Driver Start</p>
+    <p><span style="color:green">▲</span> Pickup Point</p>
+    <p><span style="color:red">▼</span> Dropoff Point</p>
+    <p><b>Total Distance: 222.03 km</b></p>
+    </div>
+    
+    
+            <div class="folium-map" id="map_41fb5baddb288ac7c3ba06f8618ad798" ></div>
+        
+</body>
+<script>
+    
+    
+            var map_41fb5baddb288ac7c3ba06f8618ad798 = L.map(
+                "map_41fb5baddb288ac7c3ba06f8618ad798",
+                {
+                    center: [35.75026088888889, 51.2914822962963],
+                    crs: L.CRS.EPSG3857,
+                    ...{
+  "zoom": 12,
+  "zoomControl": true,
+  "preferCanvas": false,
+}
+
+                }
+            );
+
+            
+
+        
+    
+            var tile_layer_830fc697b8e46acf5786bf658d8b6821 = L.tileLayer(
+                "https://tile.openstreetmap.org/{z}/{x}/{y}.png",
+                {
+  "minZoom": 0,
+  "maxZoom": 19,
+  "maxNativeZoom": 19,
+  "noWrap": false,
+  "attribution": "\u0026copy; \u003ca href=\"https://www.openstreetmap.org/copyright\"\u003eOpenStreetMap\u003c/a\u003e contributors",
+  "subdomains": "abc",
+  "detectRetina": false,
+  "tms": false,
+  "opacity": 1,
+}
+
+            );
+        
+    
+            tile_layer_830fc697b8e46acf5786bf658d8b6821.addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var marker_823bc7d2368f8a7cc78140b2da8ffcc2 = L.marker(
+                [35.756092, 51.159233],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_04f8195cf750d5410b814b263eac6c12 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background:#FF0000;\n            color:white;\n            font-weight:bold;\n            border:2px solid black;\n            border-radius:50%;\n            width:32px;\n            height:32px;\n            text-align:center;\n            line-height:32px;\n            box-shadow: 1px 1px 4px rgba(0,0,0,0.4);\n            \"\u003e\n            1\n        \u003c/div\u003e\n        ",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_49e75d4e616b11150097c98e7b9335e1 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_2c4a3673b195c4c1fdf75cf67607acfb = $(`<div id="html_2c4a3673b195c4c1fdf75cf67607acfb" style="width: 100.0%; height: 100.0%;"><b>Driver 1</b><br>Location: (35.756092, 51.159233)</div>`)[0];
+                popup_49e75d4e616b11150097c98e7b9335e1.setContent(html_2c4a3673b195c4c1fdf75cf67607acfb);
+            
+        
+
+        marker_823bc7d2368f8a7cc78140b2da8ffcc2.bindPopup(popup_49e75d4e616b11150097c98e7b9335e1)
+        ;
+
+        
+    
+    
+            marker_823bc7d2368f8a7cc78140b2da8ffcc2.bindTooltip(
+                `<div>
+                     Driver 1
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_823bc7d2368f8a7cc78140b2da8ffcc2.setIcon(div_icon_04f8195cf750d5410b814b263eac6c12);
+            
+    
+            var marker_d0182c3833048be19a3a79bddc3189f1 = L.marker(
+                [35.753384, 51.15125],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_6525a918fa476feb52f05a056d2f22d7 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "arrow-up",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_b34c10c485d44283a3a2c8e187496faf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0222794bac484968d2e8a4bc9c8460c3 = $(`<div id="html_0222794bac484968d2e8a4bc9c8460c3" style="width: 100.0%; height: 100.0%;"><b>Ride 3 Pickup</b><br>Driver 1</div>`)[0];
+                popup_b34c10c485d44283a3a2c8e187496faf.setContent(html_0222794bac484968d2e8a4bc9c8460c3);
+            
+        
+
+        marker_d0182c3833048be19a3a79bddc3189f1.bindPopup(popup_b34c10c485d44283a3a2c8e187496faf)
+        ;
+
+        
+    
+    
+            marker_d0182c3833048be19a3a79bddc3189f1.bindTooltip(
+                `<div>
+                     Ride 3 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d0182c3833048be19a3a79bddc3189f1.setIcon(icon_6525a918fa476feb52f05a056d2f22d7);
+            
+    
+            var marker_50af26e2779f2e1828c962d69483f764 = L.marker(
+                [35.746212, 51.52956],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_88313afe56b2c6a3b11bb72b8bb9bdf9 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "arrow-down",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3693bdc94d94f673f7917153aef63670 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_289fe18405dabfa3850e680566f5c836 = $(`<div id="html_289fe18405dabfa3850e680566f5c836" style="width: 100.0%; height: 100.0%;"><b>Ride 3 Dropoff</b><br>Driver 1</div>`)[0];
+                popup_3693bdc94d94f673f7917153aef63670.setContent(html_289fe18405dabfa3850e680566f5c836);
+            
+        
+
+        marker_50af26e2779f2e1828c962d69483f764.bindPopup(popup_3693bdc94d94f673f7917153aef63670)
+        ;
+
+        
+    
+    
+            marker_50af26e2779f2e1828c962d69483f764.bindTooltip(
+                `<div>
+                     Ride 3 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_50af26e2779f2e1828c962d69483f764.setIcon(icon_88313afe56b2c6a3b11bb72b8bb9bdf9);
+            
+    
+            var poly_line_4048701a2e15c3134bb147c040b5c0d3 = L.polyline(
+                [[35.756092, 51.159233], [35.753384, 51.15125], [35.746212, 51.52956]],
+                {"bubblingMouseEvents": true, "color": "#FF0000", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FF0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+        var popup_f224b2c97d946af6cdc2e241b4444cb6 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_c4e186726c284d27c1e63a94720e4ad1 = $(`<div id="html_c4e186726c284d27c1e63a94720e4ad1" style="width: 100.0%; height: 100.0%;"><b>Driver 1 Route</b><br>Distance: 35.01 km<br>Rides: [3]</div>`)[0];
+                popup_f224b2c97d946af6cdc2e241b4444cb6.setContent(html_c4e186726c284d27c1e63a94720e4ad1);
+            
+        
+
+        poly_line_4048701a2e15c3134bb147c040b5c0d3.bindPopup(popup_f224b2c97d946af6cdc2e241b4444cb6)
+        ;
+
+        
+    
+    
+            poly_line_4048701a2e15c3134bb147c040b5c0d3.bindTooltip(
+                `<div>
+                     Driver 1 (Red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_d48994ca465ad2503303d1ca9534e9af = L.polyline.antPath(
+              [[35.756092, 51.159233], [35.753384, 51.15125], [35.746212, 51.52956]],
+              {
+  "stroke": true,
+  "color": "#FF0000",
+  "weight": 5,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#FF0000",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            ant_path_d48994ca465ad2503303d1ca9534e9af.bindTooltip(
+                `<div>
+                     Driver 1 Route (Animated)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_202b67be4d1414ca59c41784caf61afa = L.marker(
+                [35.754738, 51.1552415],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_f90441e7e02e88526f9a74b88ce02bf1 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(-112.682782500404deg); \n                            font-size: 24px; \n                            color: #FF0000; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_202b67be4d1414ca59c41784caf61afa.bindTooltip(
+                `<div>
+                     Driver 1 Start → Ride 3 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_202b67be4d1414ca59c41784caf61afa.setIcon(div_icon_f90441e7e02e88526f9a74b88ce02bf1);
+            
+    
+            var marker_25bb23e5e08dcc79f92e8918b1107c49 = L.marker(
+                [35.749798, 51.340405],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_f2a9c78b4d298408965500073d8c0d13 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(91.22763814452213deg); \n                            font-size: 24px; \n                            color: #FF0000; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_25bb23e5e08dcc79f92e8918b1107c49.bindTooltip(
+                `<div>
+                     Ride 3 Pickup → Ride 3 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_25bb23e5e08dcc79f92e8918b1107c49.setIcon(div_icon_f2a9c78b4d298408965500073d8c0d13);
+            
+    
+            var marker_0a95d15a77633de119cc57da9b181972 = L.marker(
+                [35.75741, 51.16232],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_43fefd9724b2e963cb2c4ff1fbb61dd8 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background:#0000FF;\n            color:white;\n            font-weight:bold;\n            border:2px solid black;\n            border-radius:50%;\n            width:32px;\n            height:32px;\n            text-align:center;\n            line-height:32px;\n            box-shadow: 1px 1px 4px rgba(0,0,0,0.4);\n            \"\u003e\n            2\n        \u003c/div\u003e\n        ",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_254ebbc007b01042dd80ed29af65510e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_725d9b90bc92796637e8468fbe66289f = $(`<div id="html_725d9b90bc92796637e8468fbe66289f" style="width: 100.0%; height: 100.0%;"><b>Driver 2</b><br>Location: (35.757410, 51.162320)</div>`)[0];
+                popup_254ebbc007b01042dd80ed29af65510e.setContent(html_725d9b90bc92796637e8468fbe66289f);
+            
+        
+
+        marker_0a95d15a77633de119cc57da9b181972.bindPopup(popup_254ebbc007b01042dd80ed29af65510e)
+        ;
+
+        
+    
+    
+            marker_0a95d15a77633de119cc57da9b181972.bindTooltip(
+                `<div>
+                     Driver 2
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0a95d15a77633de119cc57da9b181972.setIcon(div_icon_43fefd9724b2e963cb2c4ff1fbb61dd8);
+            
+    
+            var marker_64d146fa13e9df5c8611be63ee082319 = L.marker(
+                [35.756454, 51.163185],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_61530f9a992c47e28878698d263e7823 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "arrow-up",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_3b783d94c6a151aa60d2adbad440602e = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0eea6f79e436591a361eed27c440e382 = $(`<div id="html_0eea6f79e436591a361eed27c440e382" style="width: 100.0%; height: 100.0%;"><b>Ride 1 Pickup</b><br>Driver 2</div>`)[0];
+                popup_3b783d94c6a151aa60d2adbad440602e.setContent(html_0eea6f79e436591a361eed27c440e382);
+            
+        
+
+        marker_64d146fa13e9df5c8611be63ee082319.bindPopup(popup_3b783d94c6a151aa60d2adbad440602e)
+        ;
+
+        
+    
+    
+            marker_64d146fa13e9df5c8611be63ee082319.bindTooltip(
+                `<div>
+                     Ride 1 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_64d146fa13e9df5c8611be63ee082319.setIcon(icon_61530f9a992c47e28878698d263e7823);
+            
+    
+            var marker_27334de8817ddbc6c56d0fe3b066e93c = L.marker(
+                [35.743587, 51.48593],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_c8889c336410a7274be108616bc1449d = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "arrow-down",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_021ed49c25a01df8ada57d077eea078c = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1b68976e2677df2db175768486556a38 = $(`<div id="html_1b68976e2677df2db175768486556a38" style="width: 100.0%; height: 100.0%;"><b>Ride 1 Dropoff</b><br>Driver 2</div>`)[0];
+                popup_021ed49c25a01df8ada57d077eea078c.setContent(html_1b68976e2677df2db175768486556a38);
+            
+        
+
+        marker_27334de8817ddbc6c56d0fe3b066e93c.bindPopup(popup_021ed49c25a01df8ada57d077eea078c)
+        ;
+
+        
+    
+    
+            marker_27334de8817ddbc6c56d0fe3b066e93c.bindTooltip(
+                `<div>
+                     Ride 1 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_27334de8817ddbc6c56d0fe3b066e93c.setIcon(icon_c8889c336410a7274be108616bc1449d);
+            
+    
+            var poly_line_95e15b2243925054eb92374b9a23c05d = L.polyline(
+                [[35.75741, 51.16232], [35.756454, 51.163185], [35.743587, 51.48593]],
+                {"bubblingMouseEvents": true, "color": "#0000FF", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#0000FF", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+        var popup_9581f5a6cba828247928c1d69a154b53 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_412a37486bde5525c1603e96a0010576 = $(`<div id="html_412a37486bde5525c1603e96a0010576" style="width: 100.0%; height: 100.0%;"><b>Driver 2 Route</b><br>Distance: 29.36 km<br>Rides: [1]</div>`)[0];
+                popup_9581f5a6cba828247928c1d69a154b53.setContent(html_412a37486bde5525c1603e96a0010576);
+            
+        
+
+        poly_line_95e15b2243925054eb92374b9a23c05d.bindPopup(popup_9581f5a6cba828247928c1d69a154b53)
+        ;
+
+        
+    
+    
+            poly_line_95e15b2243925054eb92374b9a23c05d.bindTooltip(
+                `<div>
+                     Driver 2 (Blue)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_52f34029df36af42769b13b027e85c54 = L.polyline.antPath(
+              [[35.75741, 51.16232], [35.756454, 51.163185], [35.743587, 51.48593]],
+              {
+  "stroke": true,
+  "color": "#0000FF",
+  "weight": 5,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#0000FF",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            ant_path_52f34029df36af42769b13b027e85c54.bindTooltip(
+                `<div>
+                     Driver 2 Route (Animated)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_0124b4dca5bea3a734df74168670d84d = L.marker(
+                [35.756932, 51.162752499999996],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_6e94ff468eb51b118282c458d0d8afc8 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(143.7114845053561deg); \n                            font-size: 24px; \n                            color: #0000FF; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_0124b4dca5bea3a734df74168670d84d.bindTooltip(
+                `<div>
+                     Driver 2 Start → Ride 1 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0124b4dca5bea3a734df74168670d84d.setIcon(div_icon_6e94ff468eb51b118282c458d0d8afc8);
+            
+    
+            var marker_2d1d1845c92016d4d66a7045db8667da = L.marker(
+                [35.7500205, 51.3245575],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_cb4e98815e944e5751ca0c593804cf97 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(92.71802211512191deg); \n                            font-size: 24px; \n                            color: #0000FF; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_2d1d1845c92016d4d66a7045db8667da.bindTooltip(
+                `<div>
+                     Ride 1 Pickup → Ride 1 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_2d1d1845c92016d4d66a7045db8667da.setIcon(div_icon_cb4e98815e944e5751ca0c593804cf97);
+            
+    
+            var marker_6529b1f904d2c8f0201813b792a83f27 = L.marker(
+                [35.75525, 51.160538],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_96e2e8fe005e32c1b9c08367d5cce326 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background:#00FF00;\n            color:white;\n            font-weight:bold;\n            border:2px solid black;\n            border-radius:50%;\n            width:32px;\n            height:32px;\n            text-align:center;\n            line-height:32px;\n            box-shadow: 1px 1px 4px rgba(0,0,0,0.4);\n            \"\u003e\n            3\n        \u003c/div\u003e\n        ",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_84625791ccba860e2f2a1311dac792e2 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_0d86e4b1cdb3b64ab411a4bd983b37af = $(`<div id="html_0d86e4b1cdb3b64ab411a4bd983b37af" style="width: 100.0%; height: 100.0%;"><b>Driver 3</b><br>Location: (35.755250, 51.160538)</div>`)[0];
+                popup_84625791ccba860e2f2a1311dac792e2.setContent(html_0d86e4b1cdb3b64ab411a4bd983b37af);
+            
+        
+
+        marker_6529b1f904d2c8f0201813b792a83f27.bindPopup(popup_84625791ccba860e2f2a1311dac792e2)
+        ;
+
+        
+    
+    
+            marker_6529b1f904d2c8f0201813b792a83f27.bindTooltip(
+                `<div>
+                     Driver 3
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6529b1f904d2c8f0201813b792a83f27.setIcon(div_icon_96e2e8fe005e32c1b9c08367d5cce326);
+            
+    
+            var marker_6473fdfcf9f820dc1084a3953a6257b1 = L.marker(
+                [35.748653, 51.157444],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_fa53adc8d458da187e7fbd5f8264431f = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "arrow-up",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_328ad2fab96f2f665d0e1fa42371d389 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f20d03f0e0fdf1272afa49f317807430 = $(`<div id="html_f20d03f0e0fdf1272afa49f317807430" style="width: 100.0%; height: 100.0%;"><b>Ride 10 Pickup</b><br>Driver 3</div>`)[0];
+                popup_328ad2fab96f2f665d0e1fa42371d389.setContent(html_f20d03f0e0fdf1272afa49f317807430);
+            
+        
+
+        marker_6473fdfcf9f820dc1084a3953a6257b1.bindPopup(popup_328ad2fab96f2f665d0e1fa42371d389)
+        ;
+
+        
+    
+    
+            marker_6473fdfcf9f820dc1084a3953a6257b1.bindTooltip(
+                `<div>
+                     Ride 10 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6473fdfcf9f820dc1084a3953a6257b1.setIcon(icon_fa53adc8d458da187e7fbd5f8264431f);
+            
+    
+            var marker_ca09dea7e5dcf54429120165c2056acf = L.marker(
+                [35.735588, 51.502335],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_827cee1caedabc2578bcee1699585faa = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "arrow-down",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8197c0f0b2cd7d3522b04ee814091bb3 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_20f566664e1153d75bf58c9a5729068f = $(`<div id="html_20f566664e1153d75bf58c9a5729068f" style="width: 100.0%; height: 100.0%;"><b>Ride 10 Dropoff</b><br>Driver 3</div>`)[0];
+                popup_8197c0f0b2cd7d3522b04ee814091bb3.setContent(html_20f566664e1153d75bf58c9a5729068f);
+            
+        
+
+        marker_ca09dea7e5dcf54429120165c2056acf.bindPopup(popup_8197c0f0b2cd7d3522b04ee814091bb3)
+        ;
+
+        
+    
+    
+            marker_ca09dea7e5dcf54429120165c2056acf.bindTooltip(
+                `<div>
+                     Ride 10 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_ca09dea7e5dcf54429120165c2056acf.setIcon(icon_827cee1caedabc2578bcee1699585faa);
+            
+    
+            var poly_line_948bdf9d209cd7ebd336d25b45ede497 = L.polyline(
+                [[35.75525, 51.160538], [35.748653, 51.157444], [35.735588, 51.502335]],
+                {"bubblingMouseEvents": true, "color": "#00FF00", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#00FF00", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+        var popup_a11f3d16475dd8a56a6c7a11a1332394 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_97fa67c7c7426f12a0e24ccc86dd8462 = $(`<div id="html_97fa67c7c7426f12a0e24ccc86dd8462" style="width: 100.0%; height: 100.0%;"><b>Driver 3 Route</b><br>Distance: 32.01 km<br>Rides: [10]</div>`)[0];
+                popup_a11f3d16475dd8a56a6c7a11a1332394.setContent(html_97fa67c7c7426f12a0e24ccc86dd8462);
+            
+        
+
+        poly_line_948bdf9d209cd7ebd336d25b45ede497.bindPopup(popup_a11f3d16475dd8a56a6c7a11a1332394)
+        ;
+
+        
+    
+    
+            poly_line_948bdf9d209cd7ebd336d25b45ede497.bindTooltip(
+                `<div>
+                     Driver 3 (Green)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_dc358408665e25572a143d6ae6212990 = L.polyline.antPath(
+              [[35.75525, 51.160538], [35.748653, 51.157444], [35.735588, 51.502335]],
+              {
+  "stroke": true,
+  "color": "#00FF00",
+  "weight": 5,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#00FF00",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            ant_path_dc358408665e25572a143d6ae6212990.bindTooltip(
+                `<div>
+                     Driver 3 Route (Animated)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_67d8ce16ee56e303c16ad53d51fddc8e = L.marker(
+                [35.7519515, 51.158991],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_ba03172cd7359959e69573c2262c3366 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(-159.16128416800316deg); \n                            font-size: 24px; \n                            color: #00FF00; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_67d8ce16ee56e303c16ad53d51fddc8e.bindTooltip(
+                `<div>
+                     Driver 3 Start → Ride 10 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_67d8ce16ee56e303c16ad53d51fddc8e.setIcon(div_icon_ba03172cd7359959e69573c2262c3366);
+            
+    
+            var marker_99299b29ce1c80bcdfe36242c1950da1 = L.marker(
+                [35.7421205, 51.3298895],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_4183f38c757e9fe51d9b1f5eb131e37c = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(92.57142948040689deg); \n                            font-size: 24px; \n                            color: #00FF00; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_99299b29ce1c80bcdfe36242c1950da1.bindTooltip(
+                `<div>
+                     Ride 10 Pickup → Ride 10 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_99299b29ce1c80bcdfe36242c1950da1.setIcon(div_icon_4183f38c757e9fe51d9b1f5eb131e37c);
+            
+    
+            var marker_0295650b067e4d5fe7743baf5153ca9d = L.marker(
+                [35.755478, 51.193634],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_002f2f38beff11907e19e48e5ef4081f = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background:#800080;\n            color:white;\n            font-weight:bold;\n            border:2px solid black;\n            border-radius:50%;\n            width:32px;\n            height:32px;\n            text-align:center;\n            line-height:32px;\n            box-shadow: 1px 1px 4px rgba(0,0,0,0.4);\n            \"\u003e\n            4\n        \u003c/div\u003e\n        ",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_2900528bd0d23b2f0aa1801ac34864e7 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_3ddee31b0b54b9aa76c5d82b446821d1 = $(`<div id="html_3ddee31b0b54b9aa76c5d82b446821d1" style="width: 100.0%; height: 100.0%;"><b>Driver 4</b><br>Location: (35.755478, 51.193634)</div>`)[0];
+                popup_2900528bd0d23b2f0aa1801ac34864e7.setContent(html_3ddee31b0b54b9aa76c5d82b446821d1);
+            
+        
+
+        marker_0295650b067e4d5fe7743baf5153ca9d.bindPopup(popup_2900528bd0d23b2f0aa1801ac34864e7)
+        ;
+
+        
+    
+    
+            marker_0295650b067e4d5fe7743baf5153ca9d.bindTooltip(
+                `<div>
+                     Driver 4
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_0295650b067e4d5fe7743baf5153ca9d.setIcon(div_icon_002f2f38beff11907e19e48e5ef4081f);
+            
+    
+            var marker_f3d1af9cc3fb690af41463bcb95ba873 = L.marker(
+                [35.75561, 51.193645],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_6be86e72b363bce8442572b61e0dca72 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "arrow-up",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_a6dd2e9b091914cc7ac8cd3ca629cec4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_fc7d26cd9b8fce08eadeeb3228f8ae48 = $(`<div id="html_fc7d26cd9b8fce08eadeeb3228f8ae48" style="width: 100.0%; height: 100.0%;"><b>Ride 6 Pickup</b><br>Driver 4</div>`)[0];
+                popup_a6dd2e9b091914cc7ac8cd3ca629cec4.setContent(html_fc7d26cd9b8fce08eadeeb3228f8ae48);
+            
+        
+
+        marker_f3d1af9cc3fb690af41463bcb95ba873.bindPopup(popup_a6dd2e9b091914cc7ac8cd3ca629cec4)
+        ;
+
+        
+    
+    
+            marker_f3d1af9cc3fb690af41463bcb95ba873.bindTooltip(
+                `<div>
+                     Ride 6 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f3d1af9cc3fb690af41463bcb95ba873.setIcon(icon_6be86e72b363bce8442572b61e0dca72);
+            
+    
+            var marker_6f8903f953ede03f23572abece3ba062 = L.marker(
+                [35.740143, 51.493423],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_e7a1faa7e4907a5a5955d5d62606f5d1 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "arrow-down",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d3b1e821b96ab21e8961ab35689cb4b9 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b271536dc9185574a7d02152fe72ced5 = $(`<div id="html_b271536dc9185574a7d02152fe72ced5" style="width: 100.0%; height: 100.0%;"><b>Ride 6 Dropoff</b><br>Driver 4</div>`)[0];
+                popup_d3b1e821b96ab21e8961ab35689cb4b9.setContent(html_b271536dc9185574a7d02152fe72ced5);
+            
+        
+
+        marker_6f8903f953ede03f23572abece3ba062.bindPopup(popup_d3b1e821b96ab21e8961ab35689cb4b9)
+        ;
+
+        
+    
+    
+            marker_6f8903f953ede03f23572abece3ba062.bindTooltip(
+                `<div>
+                     Ride 6 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_6f8903f953ede03f23572abece3ba062.setIcon(icon_e7a1faa7e4907a5a5955d5d62606f5d1);
+            
+    
+            var poly_line_6b884239a18e9f9eda2608ef9b0b7fad = L.polyline(
+                [[35.755478, 51.193634], [35.75561, 51.193645], [35.740143, 51.493423]],
+                {"bubblingMouseEvents": true, "color": "#800080", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#800080", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+        var popup_564f50bec01d971063e5782e776b42cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_f46f8f42ccdcd6d4045939513e1910a7 = $(`<div id="html_f46f8f42ccdcd6d4045939513e1910a7" style="width: 100.0%; height: 100.0%;"><b>Driver 4 Route</b><br>Distance: 27.18 km<br>Rides: [6]</div>`)[0];
+                popup_564f50bec01d971063e5782e776b42cc.setContent(html_f46f8f42ccdcd6d4045939513e1910a7);
+            
+        
+
+        poly_line_6b884239a18e9f9eda2608ef9b0b7fad.bindPopup(popup_564f50bec01d971063e5782e776b42cc)
+        ;
+
+        
+    
+    
+            poly_line_6b884239a18e9f9eda2608ef9b0b7fad.bindTooltip(
+                `<div>
+                     Driver 4 (Purple)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_7c41ec9ab7eef38492ea1be0bbc8ac71 = L.polyline.antPath(
+              [[35.755478, 51.193634], [35.75561, 51.193645], [35.740143, 51.493423]],
+              {
+  "stroke": true,
+  "color": "#800080",
+  "weight": 5,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#800080",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            ant_path_7c41ec9ab7eef38492ea1be0bbc8ac71.bindTooltip(
+                `<div>
+                     Driver 4 Route (Animated)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_f0e008d8e7c53fd3a200dcaddb2478f5 = L.marker(
+                [35.755544, 51.1936395],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_b582315be4aa19e68e4c467fe9a98bab = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(3.8688165393633493deg); \n                            font-size: 24px; \n                            color: #800080; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_f0e008d8e7c53fd3a200dcaddb2478f5.bindTooltip(
+                `<div>
+                     Driver 4 Start → Ride 6 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_f0e008d8e7c53fd3a200dcaddb2478f5.setIcon(div_icon_b582315be4aa19e68e4c467fe9a98bab);
+            
+    
+            var marker_bc5f873b4c047e24c277b0a8a3416945 = L.marker(
+                [35.747876500000004, 51.343534],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_d27822249fbffd0ed7a2988f1649f0d6 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(93.54994211147333deg); \n                            font-size: 24px; \n                            color: #800080; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_bc5f873b4c047e24c277b0a8a3416945.bindTooltip(
+                `<div>
+                     Ride 6 Pickup → Ride 6 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_bc5f873b4c047e24c277b0a8a3416945.setIcon(div_icon_d27822249fbffd0ed7a2988f1649f0d6);
+            
+    
+            var marker_5ec67cb526596d13032a24ab5799b3cc = L.marker(
+                [35.75525, 51.16226],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_dbba96136b13c54b2021d3d5238fb70f = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background:#FFA500;\n            color:white;\n            font-weight:bold;\n            border:2px solid black;\n            border-radius:50%;\n            width:32px;\n            height:32px;\n            text-align:center;\n            line-height:32px;\n            box-shadow: 1px 1px 4px rgba(0,0,0,0.4);\n            \"\u003e\n            5\n        \u003c/div\u003e\n        ",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_281f9171a3a317df3cbf77ece66c69ea = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_63abdbf1413844ed2f6e5a9044c912d8 = $(`<div id="html_63abdbf1413844ed2f6e5a9044c912d8" style="width: 100.0%; height: 100.0%;"><b>Driver 5</b><br>Location: (35.755250, 51.162260)</div>`)[0];
+                popup_281f9171a3a317df3cbf77ece66c69ea.setContent(html_63abdbf1413844ed2f6e5a9044c912d8);
+            
+        
+
+        marker_5ec67cb526596d13032a24ab5799b3cc.bindPopup(popup_281f9171a3a317df3cbf77ece66c69ea)
+        ;
+
+        
+    
+    
+            marker_5ec67cb526596d13032a24ab5799b3cc.bindTooltip(
+                `<div>
+                     Driver 5
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5ec67cb526596d13032a24ab5799b3cc.setIcon(div_icon_dbba96136b13c54b2021d3d5238fb70f);
+            
+    
+            var marker_65238b389aa514e1aed1ec2de5524dc4 = L.marker(
+                [35.764015, 51.169956],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_e994c5faeb9c353837ec25d7eca2ed10 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "arrow-up",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_f62be75ff7f2fbcc62f4b806399ff9cf = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_23b49347fa319e077ec2a73db3bcae89 = $(`<div id="html_23b49347fa319e077ec2a73db3bcae89" style="width: 100.0%; height: 100.0%;"><b>Ride 7 Pickup</b><br>Driver 5</div>`)[0];
+                popup_f62be75ff7f2fbcc62f4b806399ff9cf.setContent(html_23b49347fa319e077ec2a73db3bcae89);
+            
+        
+
+        marker_65238b389aa514e1aed1ec2de5524dc4.bindPopup(popup_f62be75ff7f2fbcc62f4b806399ff9cf)
+        ;
+
+        
+    
+    
+            marker_65238b389aa514e1aed1ec2de5524dc4.bindTooltip(
+                `<div>
+                     Ride 7 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_65238b389aa514e1aed1ec2de5524dc4.setIcon(icon_e994c5faeb9c353837ec25d7eca2ed10);
+            
+    
+            var marker_79d26c9ad023fee62118f42b79b792f0 = L.marker(
+                [35.73729, 51.511887],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_d4d12e8831876da41215725d7a9b5559 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "arrow-down",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_8c9ef25df748e6ca7c73100c7122a17f = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_50944cd2423025475d9ce2a77fe942aa = $(`<div id="html_50944cd2423025475d9ce2a77fe942aa" style="width: 100.0%; height: 100.0%;"><b>Ride 7 Dropoff</b><br>Driver 5</div>`)[0];
+                popup_8c9ef25df748e6ca7c73100c7122a17f.setContent(html_50944cd2423025475d9ce2a77fe942aa);
+            
+        
+
+        marker_79d26c9ad023fee62118f42b79b792f0.bindPopup(popup_8c9ef25df748e6ca7c73100c7122a17f)
+        ;
+
+        
+    
+    
+            marker_79d26c9ad023fee62118f42b79b792f0.bindTooltip(
+                `<div>
+                     Ride 7 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_79d26c9ad023fee62118f42b79b792f0.setIcon(icon_d4d12e8831876da41215725d7a9b5559);
+            
+    
+            var poly_line_81900baca8f3475a91ac32331035e9b4 = L.polyline(
+                [[35.75525, 51.16226], [35.764015, 51.169956], [35.73729, 51.511887]],
+                {"bubblingMouseEvents": true, "color": "#FFA500", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FFA500", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+        var popup_f5c12ac27ef0377e33612342ef45cbde = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_afe8dd685f7f5319aa53b9269bc8b843 = $(`<div id="html_afe8dd685f7f5319aa53b9269bc8b843" style="width: 100.0%; height: 100.0%;"><b>Driver 5 Route</b><br>Distance: 32.26 km<br>Rides: [7]</div>`)[0];
+                popup_f5c12ac27ef0377e33612342ef45cbde.setContent(html_afe8dd685f7f5319aa53b9269bc8b843);
+            
+        
+
+        poly_line_81900baca8f3475a91ac32331035e9b4.bindPopup(popup_f5c12ac27ef0377e33612342ef45cbde)
+        ;
+
+        
+    
+    
+            poly_line_81900baca8f3475a91ac32331035e9b4.bindTooltip(
+                `<div>
+                     Driver 5 (Orange)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_f2b3420b94e1b7a440ea0ecfe6f7ad69 = L.polyline.antPath(
+              [[35.75525, 51.16226], [35.764015, 51.169956], [35.73729, 51.511887]],
+              {
+  "stroke": true,
+  "color": "#FFA500",
+  "weight": 5,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#FFA500",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            ant_path_f2b3420b94e1b7a440ea0ecfe6f7ad69.bindTooltip(
+                `<div>
+                     Driver 5 Route (Animated)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_d23e858322bece4a47181339099cad57 = L.marker(
+                [35.759632499999995, 51.166108],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_e77a8e06bbf6b0dd55f43c958ae463f4 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(35.4678613335296deg); \n                            font-size: 24px; \n                            color: #FFA500; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_d23e858322bece4a47181339099cad57.bindTooltip(
+                `<div>
+                     Driver 5 Start → Ride 7 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d23e858322bece4a47181339099cad57.setIcon(div_icon_e77a8e06bbf6b0dd55f43c958ae463f4);
+            
+    
+            var marker_5d5ec377632e3d065e0a6e83bb193a82 = L.marker(
+                [35.7506525, 51.3409215],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_7f44b81374146116f8ceaf34084c2a4c = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(95.40107458697801deg); \n                            font-size: 24px; \n                            color: #FFA500; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_5d5ec377632e3d065e0a6e83bb193a82.bindTooltip(
+                `<div>
+                     Ride 7 Pickup → Ride 7 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5d5ec377632e3d065e0a6e83bb193a82.setIcon(div_icon_7f44b81374146116f8ceaf34084c2a4c);
+            
+    
+            var marker_b8b3775e7ed1c1a8d2d29c95b6d8c395 = L.marker(
+                [35.753254, 51.148174],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_e1599f92de26e6eb6236b0ac54a754b9 = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background:#8B0000;\n            color:white;\n            font-weight:bold;\n            border:2px solid black;\n            border-radius:50%;\n            width:32px;\n            height:32px;\n            text-align:center;\n            line-height:32px;\n            box-shadow: 1px 1px 4px rgba(0,0,0,0.4);\n            \"\u003e\n            6\n        \u003c/div\u003e\n        ",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_ed182f442f7832d504e598d65c493969 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_24e3e1ed058ac0b6ef307195eab523f7 = $(`<div id="html_24e3e1ed058ac0b6ef307195eab523f7" style="width: 100.0%; height: 100.0%;"><b>Driver 6</b><br>Location: (35.753254, 51.148174)</div>`)[0];
+                popup_ed182f442f7832d504e598d65c493969.setContent(html_24e3e1ed058ac0b6ef307195eab523f7);
+            
+        
+
+        marker_b8b3775e7ed1c1a8d2d29c95b6d8c395.bindPopup(popup_ed182f442f7832d504e598d65c493969)
+        ;
+
+        
+    
+    
+            marker_b8b3775e7ed1c1a8d2d29c95b6d8c395.bindTooltip(
+                `<div>
+                     Driver 6
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b8b3775e7ed1c1a8d2d29c95b6d8c395.setIcon(div_icon_e1599f92de26e6eb6236b0ac54a754b9);
+            
+    
+            var marker_62fb99c998144d1a1bef0ca3d64ec330 = L.marker(
+                [35.745575, 51.151337],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_a3b093c7a189c6fe1d1929238bef3037 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "arrow-up",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_d703c06dccca15ba731bb38f8913a884 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b7753027495b4b2989e7ecc4b8de9370 = $(`<div id="html_b7753027495b4b2989e7ecc4b8de9370" style="width: 100.0%; height: 100.0%;"><b>Ride 9 Pickup</b><br>Driver 6</div>`)[0];
+                popup_d703c06dccca15ba731bb38f8913a884.setContent(html_b7753027495b4b2989e7ecc4b8de9370);
+            
+        
+
+        marker_62fb99c998144d1a1bef0ca3d64ec330.bindPopup(popup_d703c06dccca15ba731bb38f8913a884)
+        ;
+
+        
+    
+    
+            marker_62fb99c998144d1a1bef0ca3d64ec330.bindTooltip(
+                `<div>
+                     Ride 9 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_62fb99c998144d1a1bef0ca3d64ec330.setIcon(icon_a3b093c7a189c6fe1d1929238bef3037);
+            
+    
+            var marker_9fdfe2da38021e56968a755d726b064b = L.marker(
+                [35.754715, 51.513485],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_6aae84e03aeeb7d09030f9e706c975ee = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "arrow-down",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_61fe5bd469367fca6a7e9dca29afe4e4 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_ec79832dac99149c25ee8769febf9dee = $(`<div id="html_ec79832dac99149c25ee8769febf9dee" style="width: 100.0%; height: 100.0%;"><b>Ride 9 Dropoff</b><br>Driver 6</div>`)[0];
+                popup_61fe5bd469367fca6a7e9dca29afe4e4.setContent(html_ec79832dac99149c25ee8769febf9dee);
+            
+        
+
+        marker_9fdfe2da38021e56968a755d726b064b.bindPopup(popup_61fe5bd469367fca6a7e9dca29afe4e4)
+        ;
+
+        
+    
+    
+            marker_9fdfe2da38021e56968a755d726b064b.bindTooltip(
+                `<div>
+                     Ride 9 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9fdfe2da38021e56968a755d726b064b.setIcon(icon_6aae84e03aeeb7d09030f9e706c975ee);
+            
+    
+            var poly_line_802b147fb4171318953b7f1602d9703c = L.polyline(
+                [[35.753254, 51.148174], [35.745575, 51.151337], [35.754715, 51.513485]],
+                {"bubblingMouseEvents": true, "color": "#8B0000", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#8B0000", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+        var popup_9d266a90fdc238989f0e5926fe953f52 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_7ace214ece5d7588eb99adcc2b649595 = $(`<div id="html_7ace214ece5d7588eb99adcc2b649595" style="width: 100.0%; height: 100.0%;"><b>Driver 6 Route</b><br>Distance: 33.67 km<br>Rides: [9]</div>`)[0];
+                popup_9d266a90fdc238989f0e5926fe953f52.setContent(html_7ace214ece5d7588eb99adcc2b649595);
+            
+        
+
+        poly_line_802b147fb4171318953b7f1602d9703c.bindPopup(popup_9d266a90fdc238989f0e5926fe953f52)
+        ;
+
+        
+    
+    
+            poly_line_802b147fb4171318953b7f1602d9703c.bindTooltip(
+                `<div>
+                     Driver 6 (Dark Red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_2e0b70092c93d5f07f3459acaf105a57 = L.polyline.antPath(
+              [[35.753254, 51.148174], [35.745575, 51.151337], [35.754715, 51.513485]],
+              {
+  "stroke": true,
+  "color": "#8B0000",
+  "weight": 5,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#8B0000",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            ant_path_2e0b70092c93d5f07f3459acaf105a57.bindTooltip(
+                `<div>
+                     Driver 6 Route (Animated)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_b18d30552e152cc95a454eaa824e372f = L.marker(
+                [35.7494145, 51.1497555],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_a29636d0eb6631551dfdce54e710ac8b = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(161.51471250726402deg); \n                            font-size: 24px; \n                            color: #8B0000; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_b18d30552e152cc95a454eaa824e372f.bindTooltip(
+                `<div>
+                     Driver 6 Start → Ride 9 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_b18d30552e152cc95a454eaa824e372f.setIcon(div_icon_a29636d0eb6631551dfdce54e710ac8b);
+            
+    
+            var marker_5d7df914bcf5936213ccd9570af5ff94 = L.marker(
+                [35.750145, 51.332411],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_31847fc11fb521b8f2c5c88ac896302f = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(88.11300147929155deg); \n                            font-size: 24px; \n                            color: #8B0000; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_5d7df914bcf5936213ccd9570af5ff94.bindTooltip(
+                `<div>
+                     Ride 9 Pickup → Ride 9 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_5d7df914bcf5936213ccd9570af5ff94.setIcon(div_icon_31847fc11fb521b8f2c5c88ac896302f);
+            
+    
+            var marker_8601f7fc20e07e06691861b73ca9289e = L.marker(
+                [35.755276, 51.160645],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_918ea6338a608378ff63baa382377cda = L.divIcon({
+  "html": "\n        \u003cdiv style=\"\n            background:#FF6B6B;\n            color:white;\n            font-weight:bold;\n            border:2px solid black;\n            border-radius:50%;\n            width:32px;\n            height:32px;\n            text-align:center;\n            line-height:32px;\n            box-shadow: 1px 1px 4px rgba(0,0,0,0.4);\n            \"\u003e\n            7\n        \u003c/div\u003e\n        ",
+  "iconSize": [32, 32],
+  "iconAnchor": [16, 16],
+  "className": "empty",
+});
+        
+    
+        var popup_feafb06e7b32dbb23f0eaf0da6f58ab8 = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_1e1bbc02bb3190a171b2d810211c4bba = $(`<div id="html_1e1bbc02bb3190a171b2d810211c4bba" style="width: 100.0%; height: 100.0%;"><b>Driver 7</b><br>Location: (35.755276, 51.160645)</div>`)[0];
+                popup_feafb06e7b32dbb23f0eaf0da6f58ab8.setContent(html_1e1bbc02bb3190a171b2d810211c4bba);
+            
+        
+
+        marker_8601f7fc20e07e06691861b73ca9289e.bindPopup(popup_feafb06e7b32dbb23f0eaf0da6f58ab8)
+        ;
+
+        
+    
+    
+            marker_8601f7fc20e07e06691861b73ca9289e.bindTooltip(
+                `<div>
+                     Driver 7
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_8601f7fc20e07e06691861b73ca9289e.setIcon(div_icon_918ea6338a608378ff63baa382377cda);
+            
+    
+            var marker_d3af7db8ba4ee0fecf4702a2b66a7ee0 = L.marker(
+                [35.746754, 51.168213],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_581d02c4220fc5b35007d2e3704ff955 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "green",
+  "iconColor": "white",
+  "icon": "arrow-up",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_9384da5475a103ce178b93a5f9da32fa = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_b5c08a73033a2b620415be164bc20b16 = $(`<div id="html_b5c08a73033a2b620415be164bc20b16" style="width: 100.0%; height: 100.0%;"><b>Ride 5 Pickup</b><br>Driver 7</div>`)[0];
+                popup_9384da5475a103ce178b93a5f9da32fa.setContent(html_b5c08a73033a2b620415be164bc20b16);
+            
+        
+
+        marker_d3af7db8ba4ee0fecf4702a2b66a7ee0.bindPopup(popup_9384da5475a103ce178b93a5f9da32fa)
+        ;
+
+        
+    
+    
+            marker_d3af7db8ba4ee0fecf4702a2b66a7ee0.bindTooltip(
+                `<div>
+                     Ride 5 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_d3af7db8ba4ee0fecf4702a2b66a7ee0.setIcon(icon_581d02c4220fc5b35007d2e3704ff955);
+            
+    
+            var marker_720a7690b5ec510fc0329d5df8c907a1 = L.marker(
+                [35.733818, 51.51457],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var icon_f07a52659de0afb333788d43929d20b2 = L.AwesomeMarkers.icon(
+                {
+  "markerColor": "red",
+  "iconColor": "white",
+  "icon": "arrow-down",
+  "prefix": "fa",
+  "extraClasses": "fa-rotate-0",
+}
+            );
+        
+    
+        var popup_cb3dcc2fb049d75c04d830b85d284f2d = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_76e1d8f16b3749ce23546225066fbde5 = $(`<div id="html_76e1d8f16b3749ce23546225066fbde5" style="width: 100.0%; height: 100.0%;"><b>Ride 5 Dropoff</b><br>Driver 7</div>`)[0];
+                popup_cb3dcc2fb049d75c04d830b85d284f2d.setContent(html_76e1d8f16b3749ce23546225066fbde5);
+            
+        
+
+        marker_720a7690b5ec510fc0329d5df8c907a1.bindPopup(popup_cb3dcc2fb049d75c04d830b85d284f2d)
+        ;
+
+        
+    
+    
+            marker_720a7690b5ec510fc0329d5df8c907a1.bindTooltip(
+                `<div>
+                     Ride 5 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_720a7690b5ec510fc0329d5df8c907a1.setIcon(icon_f07a52659de0afb333788d43929d20b2);
+            
+    
+            var poly_line_763dd5fea966e1d3e439e393870e566d = L.polyline(
+                [[35.755276, 51.160645], [35.746754, 51.168213], [35.733818, 51.51457]],
+                {"bubblingMouseEvents": true, "color": "#FF6B6B", "dashArray": null, "dashOffset": null, "fill": false, "fillColor": "#FF6B6B", "fillOpacity": 0.2, "fillRule": "evenodd", "lineCap": "round", "lineJoin": "round", "noClip": false, "opacity": 0.7, "smoothFactor": 1.0, "stroke": true, "weight": 4}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+        var popup_f82dbdcbe2b15db9320c0628fc2583cc = L.popup({
+  "maxWidth": "100%",
+});
+
+        
+            
+                var html_65fd679d62bace5ccfc871aea2541907 = $(`<div id="html_65fd679d62bace5ccfc871aea2541907" style="width: 100.0%; height: 100.0%;"><b>Driver 7 Route</b><br>Distance: 32.53 km<br>Rides: [5]</div>`)[0];
+                popup_f82dbdcbe2b15db9320c0628fc2583cc.setContent(html_65fd679d62bace5ccfc871aea2541907);
+            
+        
+
+        poly_line_763dd5fea966e1d3e439e393870e566d.bindPopup(popup_f82dbdcbe2b15db9320c0628fc2583cc)
+        ;
+
+        
+    
+    
+            poly_line_763dd5fea966e1d3e439e393870e566d.bindTooltip(
+                `<div>
+                     Driver 7 (Light Red)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            ant_path_91fbcb4ef5452376a368594e6307afe5 = L.polyline.antPath(
+              [[35.755276, 51.160645], [35.746754, 51.168213], [35.733818, 51.51457]],
+              {
+  "stroke": true,
+  "color": "#FF6B6B",
+  "weight": 5,
+  "opacity": 0.8,
+  "lineCap": "round",
+  "lineJoin": "round",
+  "dashArray": [
+10,
+20,
+],
+  "dashOffset": null,
+  "fill": false,
+  "fillColor": "#FF6B6B",
+  "fillOpacity": 0.2,
+  "fillRule": "evenodd",
+  "bubblingMouseEvents": true,
+  "smoothFactor": 1.0,
+  "noClip": false,
+  "paused": false,
+  "reverse": false,
+  "hardwareAcceleration": false,
+  "delay": 800,
+  "pulseColor": "#FFFFFF",
+}
+        ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            ant_path_91fbcb4ef5452376a368594e6307afe5.bindTooltip(
+                `<div>
+                     Driver 7 Route (Animated)
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+            var marker_9b9c8e11b6c6a7df1e9ed92ec9fff97b = L.marker(
+                [35.751015, 51.164429],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_d32392a9ce6d89e5f107023f83b8334a = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(144.2170179519521deg); \n                            font-size: 24px; \n                            color: #FF6B6B; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_9b9c8e11b6c6a7df1e9ed92ec9fff97b.bindTooltip(
+                `<div>
+                     Driver 7 Start → Ride 5 Pickup
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_9b9c8e11b6c6a7df1e9ed92ec9fff97b.setIcon(div_icon_d32392a9ce6d89e5f107023f83b8334a);
+            
+    
+            var marker_4401cb2979e76cf214f9e2bcbc2b3289 = L.marker(
+                [35.740286, 51.3413915],
+                {
+}
+            ).addTo(map_41fb5baddb288ac7c3ba06f8618ad798);
+        
+    
+            var div_icon_34872c68e37c378663bc1826c4c11481 = L.divIcon({
+  "html": "\n                \u003cdiv style=\"transform: rotate(92.533415713633deg); \n                            font-size: 24px; \n                            color: #FF6B6B; \n                            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);\n                            pointer-events: none;\"\u003e\u27a4\u003c/div\u003e\n                ",
+  "iconSize": [30, 30],
+  "iconAnchor": [15, 15],
+  "className": "arrow-marker",
+});
+        
+    
+            marker_4401cb2979e76cf214f9e2bcbc2b3289.bindTooltip(
+                `<div>
+                     Ride 5 Pickup → Ride 5 Dropoff
+                 </div>`,
+                {
+  "sticky": true,
+}
+            );
+        
+    
+                marker_4401cb2979e76cf214f9e2bcbc2b3289.setIcon(div_icon_34872c68e37c378663bc1826c4c11481);
+            
+</script>
+</html>

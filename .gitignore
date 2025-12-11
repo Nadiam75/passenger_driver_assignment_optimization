@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env/
+.venv/
+.envrc
+*.egg-info/
+dist/
+build/
+*.log
+# *.png
+# ride_assignment_map.html
+# initial_passenger_driver_locations.html
+# savings_progress_*.png
